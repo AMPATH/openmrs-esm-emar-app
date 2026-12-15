@@ -46,8 +46,8 @@ function renderWorkspace(props: RecordAdministrationWorkspaceProps, privileges =
       groupProps={{
         patientUuid: PATIENT,
         patient: { id: PATIENT } as never,
-        visitContext: null,
-        mutateVisitContext: vi.fn(),
+        activeVisit: null as never,
+        showPatientBanner: 'always',
       }}
       closeWorkspace={closeWorkspace}
       launchChildWorkspace={vi.fn()}

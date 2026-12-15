@@ -22,7 +22,6 @@
     ],
     "noEmit": true,
     "noImplicitAny": false,
-    "baseUrl": ".",
     "paths": {
       "__mocks__": ["./__mocks__"],
       "tools": ["./tools"]

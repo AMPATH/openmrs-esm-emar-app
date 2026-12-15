@@ -33,8 +33,12 @@ export function isOrderActive(order: DrugOrder, now: Date = new Date()): boolean
 
 export function useActiveDrugOrders(patientUuid: string) {
   const { drugOrderTypeUuid, careSettingUuid } = useConfig<EmarConfig>();
+  // const url = patientUuid
+  //   ? `${restBaseUrl}/order?patient=${patientUuid}&careSetting=${careSettingUuid}&orderTypes=${drugOrderTypeUuid}` +
+  //     `&excludeDiscontinueOrders=true&v=${drugOrderRepresentation}`
+  //   : null;
   const url = patientUuid
-    ? `${restBaseUrl}/order?patient=${patientUuid}&careSetting=${careSettingUuid}&orderTypes=${drugOrderTypeUuid}` +
+    ? `${restBaseUrl}/order?patient=${patientUuid}&orderTypes=${drugOrderTypeUuid}` +
       `&excludeDiscontinueOrders=true&v=${drugOrderRepresentation}`
     : null;
   const { data, error, isLoading, isValidating, mutate } = useSWR<{ data: { results: Array<DrugOrder> } }, Error>(
@@ -54,8 +58,12 @@ export function useActiveDrugOrders(patientUuid: string) {
 /** Every drug order of the patient (active or not), to resolve concept and name in the history. */
 export function useAllDrugOrders(patientUuid: string) {
   const { drugOrderTypeUuid, careSettingUuid } = useConfig<EmarConfig>();
+  // const url = patientUuid
+  //   ? `${restBaseUrl}/order?patient=${patientUuid}&careSetting=${careSettingUuid}&orderTypes=${drugOrderTypeUuid}` +
+  //     `&excludeDiscontinueOrders=true&v=${drugOrderRepresentation}`
+  //   : null;
   const url = patientUuid
-    ? `${restBaseUrl}/order?patient=${patientUuid}&careSetting=${careSettingUuid}&orderTypes=${drugOrderTypeUuid}` +
+    ? `${restBaseUrl}/order?patient=${patientUuid}&orderTypes=${drugOrderTypeUuid}` +
       `&excludeDiscontinueOrders=true&v=${drugOrderRepresentation}`
     : null;
   const { data } = useSWR<{ data: { results: Array<DrugOrder> } }, Error>(url, openmrsFetch);
