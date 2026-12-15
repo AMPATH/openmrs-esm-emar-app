@@ -20,7 +20,7 @@ interface EmarDashboardProps {
 }
 
 /**
- * «Medication administration» tab of the patient chart (own slot `emar-dashboard-slot`, linked from
+ * «Treatment Sheet» tab of the patient chart (own slot `emar-dashboard-slot`, linked from
  * `patient-chart-dashboard-slot`): active orders + history.
  */
 const EmarDashboard: React.FC<EmarDashboardProps> = ({ patientUuid }) => {
@@ -120,7 +120,7 @@ const EmarDashboard: React.FC<EmarDashboardProps> = ({ patientUuid }) => {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>{t('medicationAdministration', 'Medication administration')}</h2>
+      <h2 className={styles.title}>{t('treatmentSheet', 'Treatment Sheet')}</h2>
       <UnsignedNotice className={styles.notice} />
       <ActiveOrders
         orders={activeOrders}

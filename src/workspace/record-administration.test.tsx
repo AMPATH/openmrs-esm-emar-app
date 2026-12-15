@@ -30,6 +30,11 @@ vi.mock('../api/concepts.resource', () => ({
 const mockSave = vi.mocked(saveAdministration);
 const mockCorrect = vi.mocked(correctAdministration);
 const mockConfig = vi.mocked(useEmarConfiguration);
+const mockMutate = vi.hoisted(() => vi.fn());
+
+vi.mock('swr', () => ({
+  useSWRConfig: () => ({ mutate: mockMutate }),
+}));
 
 function renderWorkspace(props: RecordAdministrationWorkspaceProps, privileges = allPrivileges) {
   mockConfig.mockReturnValue({
@@ -62,6 +67,8 @@ function renderWorkspace(props: RecordAdministrationWorkspaceProps, privileges =
 
 describe('«Record administration» workspace', () => {
   beforeEach(() => {
+    mockMutate.mockReset();
+    mockMutate.mockResolvedValue(undefined);
     mockSave.mockResolvedValue({ data: { id: 'ma-new', extension: [] } } as never);
     mockCorrect.mockResolvedValue({ data: { uuid: 'ma-v2' } } as never);
   });
@@ -81,6 +88,7 @@ describe('«Record administration» workspace', () => {
     expect(resource.dosage?.route).toEqual({ coding: [{ code: 'route-im' }] });
     expect(resource.performer).toBeUndefined();
     expect(closeWorkspace).toHaveBeenCalledWith({ discardUnsavedChanges: true });
+    expect(mockMutate).toHaveBeenCalledWith(`/ws/fhir2/R4/MedicationAdministration?patient=${PATIENT}`);
   });
 
   it('«not given» without a reason is not saved; a refusal notifies the prescriber', async () => {

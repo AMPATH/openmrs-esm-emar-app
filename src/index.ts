@@ -15,7 +15,7 @@ export function startupApp() {
   defineConfigSchema(moduleName, configSchema);
 }
 
-// t('medicationAdministration', 'Medication administration')
+// t('treatmentSheet', 'Treatment Sheet')
 export const emarDashboardLink = getSyncLifecycle(createDashboardLink({ ...dashboardMeta, moduleName }), options);
 
 export const emarDashboard = getAsyncLifecycle(() => import('./dashboard/emar-dashboard.component'), options);

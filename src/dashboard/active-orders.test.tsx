@@ -20,9 +20,8 @@ describe('ActiveOrders', () => {
     expect(screen.getByText('Ceftriaxone 1 g powder for injection')).toBeInTheDocument();
     expect(screen.getByText('1 g — Intramuscular — Once daily')).toBeInTheDocument();
     expect(screen.getByText('Carlos Fictitious Test')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Record administration' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Administer' }));
     expect(onRecord).toHaveBeenCalledWith(mockOrder);
-    expect(screen.getByRole('button', { name: /Record without order/ })).toBeInTheDocument();
   });
 
   it('hides record and ad hoc without privileges', () => {
@@ -38,7 +37,7 @@ describe('ActiveOrders', () => {
         }}
       />,
     );
-    expect(screen.queryByRole('button', { name: 'Record administration' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Administer' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Record without order/ })).not.toBeInTheDocument();
   });
 

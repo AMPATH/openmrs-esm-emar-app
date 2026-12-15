@@ -47,7 +47,7 @@ async function login(browser: Browser, auth: string): Promise<Page> {
 
 async function openEmar(page: Page) {
   await page.goto(EMAR_URL());
-  await expect(page.getByRole('heading', { name: 'Medication administration' })).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByRole('heading', { name: 'Treatment Sheet' })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('Administration history')).toBeVisible();
 }
 
@@ -68,7 +68,7 @@ const orderRow = (page: Page, drug: RegExp) =>
   page
     .getByRole('row')
     .filter({ hasText: drug })
-    .filter({ has: page.getByRole('button', { name: 'Record administration' }) });
+    .filter({ has: page.getByRole('button', { name: 'Administer' }) });
 
 async function searchByNote(request: APIRequestContext, auth: string, note: string) {
   const r = await request.get(`${FHIR}/MedicationAdministration?patient=${PATIENT()}&_count=100`, {
@@ -88,7 +88,7 @@ test.describe.serial('eMAR — end to end', () => {
     const page = await login(browser, NURSE());
     await openEmar(page);
     await shot(page, '01-dashboard');
-    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Record administration' }).click();
+    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Administer' }).click();
     await expect(page.getByText('Outcome', { exact: true })).toBeVisible();
     const dose = page.getByRole('spinbutton', { name: /Dose/ });
     await expect(dose).toHaveValue('1');
@@ -110,7 +110,7 @@ test.describe.serial('eMAR — end to end', () => {
   test('2. «not given» requires a reason; «patient refused» asks to notify the prescriber', async ({ browser }) => {
     const page = await login(browser, NURSE());
     await openEmar(page);
-    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Record administration' }).click();
+    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Administer' }).click();
     await expect(page.getByText('Outcome', { exact: true })).toBeVisible();
     await page.locator('label[for="emar-not-given"]').click();
     await saveWorkspace(page);
@@ -196,7 +196,7 @@ test.describe.serial('eMAR — end to end', () => {
     const tech = await login(browser, TECH());
     await openEmar(tech);
     await expect(tech.getByRole('button', { name: /Record without order/ })).toHaveCount(0); // no «eMAR: Record Ad Hoc»
-    await orderRow(tech, ORDER_DRUG()).getByRole('button', { name: 'Record administration' }).click();
+    await orderRow(tech, ORDER_DRUG()).getByRole('button', { name: 'Administer' }).click();
     await expect(tech.getByText('Will be pending countersignature')).toBeVisible();
     await tech.getByRole('spinbutton', { name: /Dose/ }).fill('0.25');
     const note = `${RUN} technician`;
@@ -232,7 +232,7 @@ test.describe.serial('eMAR — end to end', () => {
   test('6. suspected ADR from the record', async ({ browser }) => {
     const page = await login(browser, NURSE());
     await openEmar(page);
-    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Record administration' }).click();
+    await orderRow(page, ORDER_DRUG()).getByRole('button', { name: 'Administer' }).click();
     await expect(page.getByText('Outcome', { exact: true })).toBeVisible();
     await page.locator('label[for="emar-adr"]').click();
     await page.getByRole('textbox', { name: 'Note' }).fill(`${RUN} with ADR`);

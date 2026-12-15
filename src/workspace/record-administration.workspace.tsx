@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
-import { mutate as globalMutate } from 'swr';
+import { useSWRConfig } from 'swr';
 import {
   Button,
   ButtonSet,
@@ -110,6 +110,7 @@ const RecordAdministrationWorkspace: React.FC<
   const order = workspaceProps?.order;
   const record = workspaceProps?.record;
   const patientUuid = groupProps?.patientUuid;
+  const { mutate } = useSWRConfig();
 
   const [values, setValues] = useState<AdministrationFormValues>(() => initialValues(workspaceProps));
   const [timeText, setTimeText] = useState(() => dayjs(values.effectiveDateTime).format('HH:mm'));
@@ -203,7 +204,7 @@ const RecordAdministrationWorkspace: React.FC<
         )?.valueCode;
         saved = { uuid: response.data?.id, pending: countersign === 'pending' || authority.pending };
       }
-      await globalMutate(administrationsUrl(patientUuid));
+      await mutate(administrationsUrl(patientUuid));
       closeWorkspace({ discardUnsavedChanges: true });
       afterSave(saved);
     } catch (error) {

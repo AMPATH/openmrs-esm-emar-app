@@ -15,7 +15,7 @@ Nothing in O3 is modified: only existing slots and workspace groups are used (se
 
 | Screen | Where | Content |
 |---|---|---|
-| **«Medication administration»** tab | left menu of the patient chart (`/patient/:uuid/chart/medication-administration`) | «Record without digital signature» notice (configurable); **active medication orders** with «Record administration» and «Record without order»; **history** (date and time, medication, status, dose/route/site/reason, who administered and when it was recorded) |
+| **«Treatment Sheet»** tab | left menu of the patient chart (`/patient/:uuid/chart/medication-administration`) | «Record without digital signature» notice (configurable); **active medication orders** with «Administer» and «Record without order»; **history** (date and time, medication, status, dose/route/site/reason, who administered and when it was recorded) |
 | **«Record administration»** workspace | chart side panel | Given / not given (**coded** reason from `/emar/configuration` + detail; for «patient refused» it asks to notify the prescriber); date and time (default now; earlier than the window → **«late entry»** with a required reason); dose and route **prefilled from the order**; site; optional lot number and expiration date; note; «suspected adverse reaction» |
 | Same workspace, **without order** mode | «Record without order» button | Medication (search), **ordering clinician required** (provider search), modality (verbal / emergency), reason, dose with unit |
 | Same workspace, **correction** mode | row menu of the history | Required reason; the **corrected field** is derived from what actually changed; «void (entered in error)» |
@@ -42,7 +42,7 @@ Reference versions: **O3 Reference Application 3.7.1** (`coreVersion` 10.0.0, `@
 
 | Hook | Evidence in the 3.7.1 code (`openmrs-esm-patient-chart/packages/`) |
 |---|---|
-| Link in `patient-chart-dashboard-slot` with `meta.slot` / `meta.path` | The left menu is that slot: `esm-patient-chart-app/src/patient-chart/patient-chart.component.tsx:34`; the chart reads the dashboards from it and **registers the own slot** declared in `meta.slot`: `.../chart-review/chart-review.component.tsx:85-97`; `meta` + config are merged (including `hideDashboardTitle`, `layoutMode`): `chart-review.component.tsx:60-62` |
+| Link in `patient-chart-dashboard-slot` with `meta.slot` / `meta.path` | The left menu is that slot: `esm-patient-chart-app/src/patient-chart/patient-chart.component.tsx:34`; the chart reads the dashboards from it and **registers the own slot** declared in `meta.slot`: `.../chart-review/chart-review.component.tsx:85-97`; `meta` + config are merged (including `hideDashboardTitle`, `layoutMode`): `chart-review.component.ts:60-62` |
 | Widget in the own slot `emar-dashboard-slot` | `DashboardView` mounts `dashboard.slot` and passes `patientUuid`, `patient`, `launchStartVisitPrompt`: `.../chart-review/dashboard-view.component.tsx:41-53,75-84` |
 | Workspace in the `patient-chart` group (workspaces v2) | The group exists in `esm-patient-chart-app/src/routes.json:261-266` and the chart opens it with `patient`, `patientUuid`, `visitContext`: `patient-chart.resources.ts:126`; same pattern as `immunization-form-window` (`esm-patient-immunizations-app/src/routes.json`) |
 | No active visit → offer to start one | `useLaunchWorkspaceRequiringVisit`: `esm-patient-common-lib/src/workspaces.ts:44-57`; the backend also answers 422 `EMAR_NO_ACTIVE_VISIT` and the notice offers «Start visit» |
@@ -136,7 +136,7 @@ The package name is unscoped; the O3 tooling supports it (`assemble.ts:256` only
 ```
 
 Check after building: `importmap.json` contains `openmrs-esm-emar-app` and `routes.registry.json` contains
-`emar-dashboard-link`; in the patient chart, «Medication administration» appears for a user with `eMAR: View`.
+`emar-dashboard-link`; in the patient chart, «Treatment Sheet» appears for a user with `eMAR: View`.
 Metadata (privileges, roles, concepts) is loaded by the backend's Initializer configuration
 (`openmrs-module-emar/initializer-config/`).
 

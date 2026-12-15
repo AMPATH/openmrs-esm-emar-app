@@ -97,7 +97,7 @@ export const ActiveOrders: React.FC<ActiveOrdersProps> = ({
           actions: canRecord ? (
             <div className={styles.actions}>
               <Button kind="ghost" size="sm" onClick={() => onRecord(order)}>
-                {t('recordAdministration', 'Record administration')}
+                {t('administer', 'Administer')}
               </Button>
             </div>
           ) : null,
@@ -113,15 +113,16 @@ export const ActiveOrders: React.FC<ActiveOrdersProps> = ({
     return <ErrorState error={error} headerTitle={headerTitle} />;
   }
 
-  const adHocButton = canAdHoc ? (
-    <Button
-      kind="ghost"
-      renderIcon={(props: ComponentProps<typeof AddIcon>) => <AddIcon size={16} {...props} />}
-      onClick={onRecordAdHoc}
-    >
-      {t('recordWithoutOrder', 'Record without order')}
-    </Button>
-  ) : null;
+  const adHocButton = null;
+  // canAdHoc ? (
+  //   <Button
+  //     kind="ghost"
+  //     renderIcon={(props: ComponentProps<typeof AddIcon>) => <AddIcon size={16} {...props} />}
+  //     onClick={onRecordAdHoc}
+  //   >
+  //     {t('recordWithoutOrder', 'Record without order')}
+  //   </Button>
+  // ) : null;
 
   if (!orders.length) {
     return (

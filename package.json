@@ -10,7 +10,7 @@
   "scripts": {
     "start": "openmrs develop",
     "start:local": "openmrs develop --backend http://localhost",
-    "dev": "openmrs develop --backend=https://staging.ampath.or.ke --api-url=/openmrs --config-url=https://ngx.ampath.or.ke/o3-config.json --port=8000",
+    "dev": "openmrs develop --backend=https://kibana.ampath.or.ke --api-url=/openmrs --config-url=https://ngx.ampath.or.ke/o3-config.json --port=8000",
     "build": "rspack --mode production",
     "build:development": "rspack --mode development",
     "analyze": "rspack --mode=production --env.analyze=true",

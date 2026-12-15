@@ -4,7 +4,6 @@ import { dashboardPath, dashboardSlot } from './constants';
 export const dashboardMeta: DashboardLinkConfig & { slot: string } = {
   slot: dashboardSlot,
   path: dashboardPath,
-  // Translation key (resolved by DashboardExtension with the module's namespace).
-  title: 'medicationAdministration',
+  title: 'Treatment Sheet',
   icon: 'omrs-icon-medication',
 };

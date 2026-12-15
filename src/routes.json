@@ -16,7 +16,7 @@
       "meta": {
         "slot": "emar-dashboard-slot",
         "path": "medication-administration",
-        "title": "medicationAdministration",
+        "title": "Treatment Sheet",
         "hideDashboardTitle": true,
         "layoutMode": "anchored"
       }
