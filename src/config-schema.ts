@@ -10,7 +10,7 @@ import { Type, validator } from '@openmrs/esm-framework';
 export const configSchema = {
   drugOrderTypeUuid: {
     _type: Type.UUID,
-    _default: '131168f4-15f5-102d-96e4-000c29c2a5d7',
+    _default: '53eb466e-1359-11df-a1f1-0026b9348838',
     _description: 'Order type «Drug Order» (the one used by esm-patient-medications-app).',
   },
   careSettingUuid: {
